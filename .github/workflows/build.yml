@@ -1,0 +1,14 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: build cheat.exe
+        run: cl /EHsc /O2 /MT main.cpp /link user32.lib /SUBSYSTEM:WINDOWS /OUT:cs2cheat.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cs2-cheat
+          path: cs2cheat.exe
