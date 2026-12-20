@@ -1,4 +1,4 @@
-// main.cpp — external cs2 cheat with GDI overlay (WH/ESP + rage + legit)
+// main.cpp — external cs2 cheat with GDI overlay (WH/ESP + rage + legit + bhop)
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <tlhelp32.h>
@@ -81,15 +81,15 @@ void DrawEsp(HDC dc, int W, int H){
     for(int i = 1; i < 65; i++){
         uintptr_t e = RPM<uintptr_t>(list + i*8);
         if(!e) continue;
-        bool dormant = RPM<bool>(e + off::Dormant);
-        if(dormant) continue;
+        if(RPM<bool>(e + off::Dormant)) continue;
         int hp = RPM<int>(e + off::Health);
         if(hp <= 0 || hp > 100) continue;
         Vec3 p = RPM<Vec3>(e + off::Origin);
         float sx, sy;
         if(!WorldToScreen(p, vm, W, H, sx, sy)) continue;
 
-        float h = 140.f / (vm.m[3][0]*p.x + vm.m[3][1]*p.y + vm.m[3][2]*p.z + vm.m[3][3]) * 100.f;
+        float cw = vm.m[3][0]*p.x + vm.m[3][1]*p.y + vm.m[3][2]*p.z + vm.m[3][3];
+        float h = 140.f / cw * 100.f;
         float w = h / 2.5f;
 
         SelectObject(dc, boxPen);
@@ -185,7 +185,6 @@ void BhopTick(){
     }
 }
 
-// ================= OVERLAY WINDOW =================
 HWND g_overlay = nullptr;
 
 LRESULT CALLBACK OvWndProc(HWND h, UINT m, WPARAM w, LPARAM l){
@@ -198,7 +197,6 @@ DWORD WINAPI OverlayThread(LPVOID){
     wc.lpfnWndProc = OvWndProc;
     wc.hInstance = GetModuleHandleW(nullptr);
     wc.lpszClassName = L"Cs2Ov";
-    wc.hCursor = nullptr;
     wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
     RegisterClassExW(&wc);
 
@@ -233,7 +231,6 @@ DWORD WINAPI OverlayThread(LPVOID){
     return 0;
 }
 
-// ================= CHEAT THREAD =================
 DWORD WINAPI CheatThread(LPVOID){
     while(g_running){
         if(!g_proc || !g_base){
