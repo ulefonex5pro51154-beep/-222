@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ilammy/msvc-dev-cmd@v1
       - name: build cheat.dll
-        run: cl /EHsc /O2 /MT /LD /utf-8 main.cpp imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp imgui/imgui_widgets.cpp imgui/backends/imgui_impl_dx11.cpp imgui/backends/imgui_impl_win32.cpp /I. /Iimgui /Iimgui/backends /link d3d11.lib dxgi.lib /OUT:cheat.dll
+        run: cl /EHsc /O2 /MT /LD /utf-8 main.cpp /link user32.lib gdi32.lib /OUT:cheat.dll
       - name: build loader.exe
         run: cl /EHsc /O2 /MT /utf-8 loader.cpp /link user32.lib /SUBSYSTEM:WINDOWS /OUT:loader.exe
       - uses: actions/upload-artifact@v4
