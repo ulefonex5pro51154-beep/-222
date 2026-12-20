@@ -152,7 +152,7 @@ void RageTick(){
 
 void LegitTick(){
     if(!g_legit) return;
-    if(!(GetAsyncKeyState(VK_XBUTTON2) & 0x8000)) return;
+    if(!(GetAsyncKeyState(VK_SHIFT) & 0x8000)) return;
     Target t = FindTarget(1);
     if(!t.found) return;
     AimAt(t, 12.0f, 0.5f);
@@ -200,7 +200,7 @@ DWORD WINAPI CheatThread(LPVOID){
             continue;
         }
 
-        if(GetAsyncKeyState(VK_INSERT) & 1){
+        if(GetAsyncKeyState(VK_F1) & 1){
             g_rage = !g_rage;
             g_legit = !g_legit;
         }
@@ -228,7 +228,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int){
     CreateThread(nullptr, 0, CheatThread, nullptr, 0, nullptr);
 
     while(g_running){
-        if(GetAsyncKeyState(VK_END) & 1) g_running = false;
+        if(GetAsyncKeyState(VK_F2) & 1) g_running = false;
         Sleep(50);
     }
 
